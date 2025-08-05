@@ -5,18 +5,24 @@ import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { COMPANY_API_END_POINT } from '@/utils/constant'
+import { API_BASE_URL, API_ENDPOINTS } from '@/utils/constant'
 import { toast } from 'sonner'
 import { useDispatch } from 'react-redux'
 import { setSingleCompany } from '@/redux/companySlice'
 
 const CompanyCreate = () => {
     const navigate = useNavigate();
-    const [companyName, setCompanyName] = useState();
+    const [companyName, setCompanyName] = useState("");
     const dispatch = useDispatch();
     const registerNewCompany = async () => {
+        if(!companyName?.trim()){
+        alert("Please enter company name");
+        return;
+    }
         try {
-            const res = await axios.post(`${COMPANY_API_END_POINT}/register`, {companyName}, {
+            console.log("Sending company name", companyName);
+            console.log("POSTING TO:", `${API_BASE_URL}${API_ENDPOINTS.CREATE_COMPANY}`);
+            const res = await axios.post(`${API_BASE_URL}${API_ENDPOINTS.CREATE_COMPANY}`, {companyName}, {
                 headers:{
                     'Content-Type':'application/json'
                 },

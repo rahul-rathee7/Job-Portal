@@ -14,7 +14,7 @@ import AdminJobs from "./components/admin/AdminJobs"
 import PostJob from './components/admin/PostJob'
 import Applicants from './components/admin/Applicants'
 import ProtectedRoute from './components/admin/ProtectedRoute'
-
+import AdminDashboard from './components/admin/AdminDashboard'
 
 const appRouter = createBrowserRouter([
   {
@@ -48,7 +48,12 @@ const appRouter = createBrowserRouter([
     path: "/profile",
     element: <Profile />
   },
-  // admin ke liye yha se start hoga
+  
+  // Recruiter/Admin Routes
+  {
+    path:"/admin",
+    element: <ProtectedRoute><AdminDashboard/></ProtectedRoute>
+  },
   {
     path:"/admin/companies",
     element: <ProtectedRoute><Companies/></ProtectedRoute>
@@ -75,6 +80,7 @@ const appRouter = createBrowserRouter([
   },
 
 ])
+
 function App() {
 
   return (

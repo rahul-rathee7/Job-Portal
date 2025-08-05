@@ -1,5 +1,5 @@
 import { setAllAdminJobs } from '@/redux/jobSlice'
-import { JOB_API_END_POINT } from '@/utils/constant'
+import { API_BASE_URL, API_ENDPOINTS } from '@/utils/constant'
 import axios from 'axios'
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
@@ -9,7 +9,7 @@ const useGetAllAdminJobs = () => {
     useEffect(()=>{
         const fetchAllAdminJobs = async () => {
             try {
-                const res = await axios.get(`${JOB_API_END_POINT}/getadminjobs`,{withCredentials:true});
+                const res = await axios.get(`${API_BASE_URL}${API_ENDPOINTS.ADMIN_JOBS}`,{withCredentials:true});
                 if(res.data.success){
                     dispatch(setAllAdminJobs(res.data.jobs));
                 }

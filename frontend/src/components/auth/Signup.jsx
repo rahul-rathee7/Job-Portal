@@ -6,7 +6,7 @@ import { RadioGroup } from '../ui/radio-group'
 import { Button } from '../ui/button'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { USER_API_END_POINT } from '@/utils/constant'
+import { API_BASE_URL, API_ENDPOINTS } from '@/utils/constant'
 import { toast } from 'sonner'
 import { useDispatch, useSelector } from 'react-redux'
 import { setLoading } from '@/redux/authSlice'
@@ -32,6 +32,28 @@ const Signup = () => {
     const changeFileHandler = (e) => {
         setInput({ ...input, file: e.target.files?.[0] });
     }
+
+    const CheckEmail = async (e) => {
+        const email = e.target.value;
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(!regex.test(email)){
+            toast("Please enter a valid email address");
+            return;
+        }
+        try{
+            const res = await axios.post(`${API_BASE_URL}`, {email}, {
+                headers: { 'Content-Type': 'application/json' },
+                withCredentials: true
+            });
+            if(res.data.success){
+                toast(res.data.message);
+            }
+        }
+        catch(err) {
+            console.error("Error checking email:", err);
+        }
+    }
+     
     const submitHandler = async (e) => {
         e.preventDefault();
         const formData = new FormData();    //formdata object
@@ -46,7 +68,7 @@ const Signup = () => {
 
         try {
             dispatch(setLoading(true));
-            const res = await axios.post(`${USER_API_END_POINT}/register`, formData, {
+            const res = await axios.post(`${API_BASE_URL}${API_ENDPOINTS.REGISTER}`, formData, {
                 headers: { 'Content-Type': "multipart/form-data" },
                 withCredentials: true,
             });
@@ -92,6 +114,7 @@ const Signup = () => {
                             onChange={changeEventHandler}
                             placeholder="example@gmail.com"
                         />
+                        <button type='button' className='border-2' onClick={(e) => CheckEmail(e)}>Verify</button>
                     </div>
                     <div className='my-2'>
                         <Label>Phone Number</Label>
@@ -99,8 +122,10 @@ const Signup = () => {
                             type="text"
                             value={input.phoneNumber}
                             name="phoneNumber"
+                            minLength={10}
                             onChange={changeEventHandler}
                             placeholder="9999999999"
+                            required={true}
                         />
                     </div>
                     <div className='my-2'>

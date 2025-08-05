@@ -3,6 +3,7 @@ import getDataUri from "../utils/datauri.js";
 import cloudinary from "../utils/cloudinary.js";
 
 export const registerCompany = async (req, res) => {
+    console.log("Incoming body", req.body);
     try {
         const { companyName } = req.body;
         if (!companyName) {
@@ -76,7 +77,10 @@ export const updateCompany = async (req, res) => {
         const file = req.file;
         // idhar cloudinary ayega
         const fileUri = getDataUri(file);
-        const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+        const cloudResponse = await cloudinary.uploader.upload(fileUri.content, {
+            folder: "hirehub-resumes",
+            resource_type: "raw",
+        });
         const logo = cloudResponse.secure_url;
     
         const updateData = { name, description, website, location, logo };

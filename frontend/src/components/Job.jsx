@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Button } from './ui/button'
 import { Bookmark } from 'lucide-react'
 import { Avatar, AvatarImage } from './ui/avatar'
@@ -7,6 +7,8 @@ import { useNavigate } from 'react-router-dom'
 
 const Job = ({job}) => {
     const navigate = useNavigate();
+    const [savelater, setsavelater] = useState(false);
+    const [saved, setsaved] = useState(false);
     // const jobId = "lsekdhjgdsnfvsdkjf";
 
     const daysAgoFunction = (mongodbTime) => {
@@ -20,7 +22,7 @@ const Job = ({job}) => {
         <div className='p-5 rounded-md shadow-xl bg-white border border-gray-100'>
             <div className='flex items-center justify-between'>
                 <p className='text-sm text-gray-500'>{daysAgoFunction(job?.createdAt) === 0 ? "Today" : `${daysAgoFunction(job?.createdAt)} days ago`}</p>
-                <Button variant="outline" className="rounded-full" size="icon"><Bookmark /></Button>
+                <Button variant="outline" className={saved ? "bg-red-500" : "white"} size="icon" onClick={()=> setsaved(!saved)}><Bookmark /></Button>
             </div>
 
             <div className='flex items-center gap-2 my-2'>
@@ -46,7 +48,7 @@ const Job = ({job}) => {
             </div>
             <div className='flex items-center gap-4 mt-4'>
                 <Button onClick={()=> navigate(`/description/${job?._id}`)} variant="outline">Details</Button>
-                <Button className="bg-[#7209b7]">Save For Later</Button>
+                <Button className={savelater ? "bg-red-500" : "bg-[#7209b7]"} onClick={() => setsavelater(!savelater)}>Save For Later</Button>
             </div>
         </div>
     )

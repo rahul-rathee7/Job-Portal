@@ -5,7 +5,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react'
 import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import axios from 'axios'
-import { COMPANY_API_END_POINT } from '@/utils/constant'
+import { API_BASE_URL, API_ENDPOINTS } from '@/utils/constant'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useSelector } from 'react-redux'
@@ -46,7 +46,7 @@ const CompanySetup = () => {
         }
         try {
             setLoading(true);
-            const res = await axios.put(`${COMPANY_API_END_POINT}/update/${params.id}`, formData, {
+            const res = await axios.put(`${API_BASE_URL}${API_ENDPOINTS.UPDATE_COMPANY}${params.id}`, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
                 },
@@ -127,6 +127,7 @@ const CompanySetup = () => {
                             <Label>Logo</Label>
                             <Input
                                 type="file"
+                                name="file"
                                 accept="image/*"
                                 onChange={changeFileHandler}
                             />

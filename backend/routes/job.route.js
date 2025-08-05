@@ -1,12 +1,26 @@
 import express from "express";
+import { 
+    getAllJobs, 
+    getJobById, 
+    createJob, 
+    updateJob, 
+    deleteJob,
+    getJobsByCompany,
+    getJobStats
+} from "../controllers/job.controller.js";
 import isAuthenticated from "../middlewares/isAuthenticated.js";
-import { getAdminJobs, getAllJobs, getJobById, postJob } from "../controllers/job.controller.js";
 
 const router = express.Router();
 
-router.route("/post").post(isAuthenticated, postJob);
-router.route("/get").get(isAuthenticated, getAllJobs);
-router.route("/getadminjobs").get(isAuthenticated, getAdminJobs);
-router.route("/get/:id").get(isAuthenticated, getJobById);
+// Public routes
+router.route("/").get(getAllJobs);
+router.route("/status").get(getJobStats);
+router.route("/:id").get(getJobById);
+router.route("/company/:companyId").get(getJobsByCompany);
+
+// Protected routes
+router.route("/create").post(isAuthenticated, createJob);
+router.route("/:id").put(isAuthenticated, updateJob);
+router.route("/:id").delete(isAuthenticated, deleteJob);
 
 export default router;

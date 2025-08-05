@@ -9,6 +9,7 @@ const isAuthenticated = async (req, res, next) => {
                 success: false,
             })
         }
+        
         const decode = await jwt.verify(token, process.env.SECRET_KEY);
         if(!decode){
             return res.status(401).json({
@@ -16,10 +17,17 @@ const isAuthenticated = async (req, res, next) => {
                 success:false
             })
         };
+        
         req.id = decode.userId;
+        req.user = decode;
         next();
     } catch (error) {
         console.log(error);
+        return res.status(401).json({
+            message: "Token expired or invalid",
+            success: false,
+        });
     }
 }
+
 export default isAuthenticated;
