@@ -5,7 +5,8 @@ import {
     getJobApplications, 
     updateApplicationStatus,
     getApplicationById,
-    getApplicationStats
+    getApplicationStats,
+    getApplicants
 } from "../controllers/application.controller.js";
 import isAuthenticated from "../middlewares/isAuthenticated.js";
 
@@ -17,6 +18,7 @@ router.route("/user").get(isAuthenticated, getUserApplications);
 router.route("/status").get(isAuthenticated, getApplicationStats);
 router.route("/get").post(isAuthenticated, getJobApplications);
 router.route("/:id").get(isAuthenticated, getApplicationById);
+router.route("/:id/applicants").get(isAuthenticated, getApplicants);
 router.route("/:applicationId/status").patch(isAuthenticated, updateApplicationStatus);
 
 export default router;

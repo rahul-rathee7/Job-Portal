@@ -3,7 +3,6 @@ import { Job } from "../models/job.model.js";
 import { User } from "../models/user.model.js";
 import { notificationService } from '../utils/notification.js';
 
-// Create new application
 export const createApplication = async (req, res) => {
     try {
         const { jobId } = req.body;
@@ -126,6 +125,63 @@ export const getUserApplications = async (req, res) => {
         });
     }
 };
+
+
+// admin dekhega kitna user ne apply kiya hai
+export const getApplicants = async (req,res) => {
+    try {
+        const jobId = req.params.id;
+        // Check if job exists
+        const job = await Job.findById(jobId);
+        if (!job) {
+            return res.status(404).json({
+                message: "Job not found",
+                success: false
+            });
+        }
+
+        // Check if job is active
+        if (job.status !== 'active') {
+            return res.status(400).json({
+                message: "This job is not accepting applications",
+                success: false
+            });
+        }
+
+        // Check if user owns the job
+        if (job.created_by.toString() !== req.id) {
+            return res.status(403).json({
+                message: "You can only view applications for your own jobs",
+                success: false
+            });
+        }
+        
+        const applications = await Application.find({job: jobId})
+
+        if(!applications){
+            return res.status(404).json({
+                message: "Applications not found",
+                success: false
+            });
+        }
+
+        // Populate applications with job and applicant details
+        await Promise.all(applications.map(async (application) => {
+            await application.populate('job', 'title company');
+            await application.populate('applicant', 'fullname email profile');
+            await application.populate('job.company', 'name');
+        }));
+
+        return res.status(200).json({
+            message: "Applications fetched successfully",
+            success: true,
+            applications
+        });
+
+    } catch (error) {
+        console.log(error);
+    }
+}
 
 // Get applications for a specific job (for recruiters)
 export const getJobApplications = async (req, res) => {

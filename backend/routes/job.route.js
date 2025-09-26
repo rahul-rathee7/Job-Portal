@@ -14,8 +14,8 @@ const router = express.Router();
 
 // Public routes
 router.route("/").get(getAllJobs);
-router.route("/status").get(getJobStats);
 router.route("/:id").get(getJobById);
+router.route("/status").get(getJobStats);
 router.route("/company/:companyId").get(getJobsByCompany);
 
 // Protected routes
